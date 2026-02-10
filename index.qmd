@@ -1,0 +1,115 @@
+---
+title: "My Data Visualization Portfolio"
+format: 
+  html:
+    output-file: index.html
+execute:
+  echo: true
+  eval: true
+---
+
+# Welcome to My Portfolio! 📊
+
+Hello! My nickname is [Tingting]. This is my Quarto data visualization portfolio showcasing my Python and matplotlib skills.
+
+## About This Portfolio
+
+This portfolio demonstrates how Quarto can seamlessly integrate Python code and visualizations into professional documents. Each chart below is created using matplotlib and embedded directly into this document.
+
+## What is Matplotlib and Why Is It Useful?
+
+**Matplotlib** is a widely used Python library for creating static, animated, and interactive visualizations. It provides a flexible, publication-quality way to plot data in many formats—line charts, scatter plots, bar charts, histograms, and more. Matplotlib is useful because it integrates naturally with NumPy and pandas, gives you fine control over every element of a figure (axes, labels, colors, legends), and produces graphics suitable for reports, papers, and presentations. It is the foundation of the Python data visualization ecosystem and is often the go-to choice for scientific and business analytics.
+
+## Simple Line Chart
+
+Let's create a simple line chart showing some sample data:
+
+```{python}
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Create sample data
+x = np.linspace(0, 10, 100)
+y = np.sin(x)
+
+# Create the plot
+plt.figure(figsize=(7, 4.75))
+plt.plot(x, y, 'b-', linewidth=2, label='sin(x)')
+plt.xlabel('X values')
+plt.ylabel('Y values')
+plt.title('My First Matplotlib Chart')
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.show()
+```
+
+## Bar Chart Example
+
+Here's a bar chart showing some sample data:
+
+```{python}
+# Sample data for bar chart
+categories = ['A', 'B', 'C', 'D', 'E']
+values = [23, 45, 56, 78, 32]
+
+plt.figure(figsize=(7, 4.75))
+bars = plt.bar(categories, values, color=['red', 'green', 'blue', 'orange', 'purple'])
+plt.xlabel('Categories')
+plt.ylabel('Values')
+plt.title('Sample Bar Chart')
+
+# Add value labels on bars
+for bar, value in zip(bars, values):
+    plt.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 1, 
+             str(value), ha='center', va='bottom')
+
+plt.show()
+```
+
+## Scatter Plot with Random Data
+
+Here's a scatter plot showing random data points:
+
+```{python}
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Generate random data
+np.random.seed(42)
+n_points = 80
+x_random = np.random.randn(n_points) * 2 + 5
+y_random = np.random.randn(n_points) * 1.5 + 3
+
+plt.figure(figsize=(7, 4.75))
+plt.scatter(x_random, y_random, c='steelblue', alpha=0.7, edgecolors='white', s=50)
+plt.xlabel('X (random)')
+plt.ylabel('Y (random)')
+plt.title('Scatter Plot of Random Data Points')
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## Pie Chart Example
+
+Here's a pie chart with sample data:
+
+```{python}
+import matplotlib.pyplot as plt
+
+# Sample data for pie chart
+labels = ['Apples', 'Bananas', 'Oranges', 'Berries', 'Other']
+sizes = [30, 25, 20, 15, 10]
+colors = ['#ff9999', '#66b3ff', '#99ff99', '#ffcc99', '#ff99cc']
+explode = (0.05, 0, 0, 0, 0)  # Slightly separate the first slice
+
+plt.figure(figsize=(7, 4.75))
+plt.pie(sizes, explode=explode, labels=labels, colors=colors, autopct='%1.1f%%',
+        shadow=True, startangle=90)
+plt.title('Sample Pie Chart: Fruit Preferences')
+plt.axis('equal')
+plt.show()
+```
+
+## Conclusion
+
+This demonstrates how Quarto can seamlessly integrate Python code and visualizations into professional documents that can be hosted publicly on GitHub Pages!
